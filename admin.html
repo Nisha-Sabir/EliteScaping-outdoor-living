@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard | EliteScapes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css" />
+    <style>
+      body { background-color: #f4f7f6; padding: 2rem; color: #333; }
+      .admin-container { max-width: 1000px; margin: 0 auto; background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+      .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; border-bottom: 1px solid #eee; padding-bottom: 1rem; }
+      .form-group { margin-bottom: 1.5rem; }
+      .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+      .form-control { width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px; font-family: inherit; }
+      table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+      th, td { padding: 1rem; text-align: left; border-bottom: 1px solid #eee; }
+      th { background-color: #f9f9f9; }
+      .tabs { display: flex; gap: 1rem; margin-bottom: 2rem; border-bottom: 1px solid #ddd; }
+      .tab { padding: 0.5rem 1rem; cursor: pointer; border-bottom: 2px solid transparent; }
+      .tab.active { border-bottom-color: var(--color-primary); font-weight: bold; }
+      .tab-content { display: none; }
+      .tab-content.active { display: block; }
+    </style>
+  </head>
+  <body>
+    <div class="admin-container">
+      <div class="header">
+        <h1>EliteScapes Admin</h1>
+        <a href="/" class="btn btn-outline" style="color: var(--color-primary); border-color: var(--color-primary);">Back to Site</a>
+      </div>
+
+      <div class="tabs">
+        <div class="tab active" onclick="switchTab('projects')">Manage Projects</div>
+        <div class="tab" onclick="switchTab('messages')">Contact Messages</div>
+      </div>
+
+      <div id="projects" class="tab-content active">
+        <h2>Add New Before/After Project</h2>
+        <form id="projectForm" style="margin-top: 1.5rem; max-width: 600px; background: #fafafa; padding: 1.5rem; border-radius: 4px; border: 1px solid #eee;">
+          <div class="form-group">
+            <label>Project Title</label>
+            <input type="text" id="title" class="form-control" required placeholder="e.g. Palm Jumeirah Villa">
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select id="category" class="form-control" required>
+              <option value="pools">Pools</option>
+              <option value="landscapes">Landscaping</option>
+              <option value="outdoor">Outdoor Living</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Before Image</label>
+            <input type="file" id="before_image" class="form-control" accept="image/*" required>
+          </div>
+          <div class="form-group">
+            <label>After Image</label>
+            <input type="file" id="after_image" class="form-control" accept="image/*" required>
+          </div>
+          <button type="submit" class="btn btn-primary" id="submitBtn">Upload Project</button>
+        </form>
+
+        <h3 style="margin-top: 3rem; margin-bottom: 1rem;">Existing Projects</h3>
+        <table id="projectsTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div id="messages" class="tab-content">
+        <h2>Contact Form Submissions</h2>
+        <table id="messagesTable">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Service</th>
+              <th>Message</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <script>
+      function switchTab(tabId) {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        event.target.classList.add('active');
+        document.getElementById(tabId).classList.add('active');
+        if (tabId === 'messages') loadMessages();
+      }
+
+      async function loadProjects() {
+        const res = await fetch('/api/projects');
+        const projects = await res.json();
+        const tbody = document.querySelector('#projectsTable tbody');
+        tbody.innerHTML = '';
+        projects.forEach(p => {
+          tbody.innerHTML += `<tr>
+            <td>${p.id}</td>
+            <td>${p.title}</td>
+            <td>${p.category}</td>
+            <td>${new Date(p.created_at).toLocaleDateString()}</td>
+          </tr>`;
+        });
+      }
+
+      async function loadMessages() {
+        const res = await fetch('/api/messages');
+        const messages = await res.json();
+        const tbody = document.querySelector('#messagesTable tbody');
+        tbody.innerHTML = '';
+        messages.forEach(m => {
+          tbody.innerHTML += `<tr>
+            <td>${new Date(m.created_at).toLocaleDateString()}</td>
+            <td>${m.name}</td>
+            <td>${m.email}</td>
+            <td>${m.project_type}</td>
+            <td>${m.message}</td>
+          </tr>`;
+        });
+      }
+
+      document.getElementById('projectForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('submitBtn');
+        btn.innerText = 'Uploading...';
+        btn.disabled = true;
+
+        const formData = new FormData();
+        formData.append('title', document.getElementById('title').value);
+        formData.append('category', document.getElementById('category').value);
+        formData.append('before_image', document.getElementById('before_image').files[0]);
+        formData.append('after_image', document.getElementById('after_image').files[0]);
+
+        try {
+          const res = await fetch('/api/projects', {
+            method: 'POST',
+            body: formData
+          });
+          if (res.ok) {
+            alert('Project uploaded successfully!');
+            document.getElementById('projectForm').reset();
+            loadProjects();
+          } else {
+            alert('Error uploading project');
+          }
+        } catch (error) {
+          alert('Error uploading project');
+        } finally {
+          btn.innerText = 'Upload Project';
+          btn.disabled = false;
+        }
+      });
+
+      // Init
+      loadProjects();
+    </script>
+  </body>
+</html>

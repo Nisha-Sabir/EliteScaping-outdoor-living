@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact | EliteScapes Outdoor Living</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css" />
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  </head>
+  <body style="padding-top: 100px;">
+    <!-- Navbar -->
+    <nav class="navbar scrolled" id="navbar">
+      <div class="container nav-container">
+        <a href="/" class="logo" style="color: var(--color-primary);">
+          <img src="/images/logo.jpg" alt="EliteScapes Logo" style="height: 50px; width: 50px; border-radius: 50%; object-fit: cover;" />
+          <div class="logo-text">
+            <span>ELITESCAPES</span>
+            <span class="logo-sub">Outdoor Living</span>
+          </div>
+        </a>
+        <ul class="nav-links">
+          <li><a href="/" class="nav-link" style="color: var(--color-primary);">Home</a></li>
+          <li><a href="/about.html" class="nav-link" style="color: var(--color-primary);">About</a></li>
+          <li><a href="/services.html" class="nav-link" style="color: var(--color-primary);">Services</a></li>
+          <li><a href="/projects.html" class="nav-link" style="color: var(--color-primary);">Projects</a></li>
+          <li><a href="/contact.html" class="nav-link" style="color: var(--color-primary); border-bottom: 2px solid var(--color-secondary);">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <section class="container section">
+      <div class="text-center reveal" style="margin-bottom: 4rem;">
+        <span class="section-subtitle">Get in Touch</span>
+        <h1 class="section-title">Start Your Transformation</h1>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;">
+        <div class="reveal">
+          <form id="contactForm" style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <div>
+              <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Full Name</label>
+              <input type="text" id="name" placeholder="John Doe" style="width: 100%; padding: 1rem; border: 1px solid #ddd; border-radius: 4px; font-family: var(--font-body);" required />
+            </div>
+            <div>
+              <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Email Address</label>
+              <input type="email" id="email" placeholder="john@example.com" style="width: 100%; padding: 1rem; border: 1px solid #ddd; border-radius: 4px; font-family: var(--font-body);" required />
+            </div>
+            <div>
+              <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Project Type</label>
+              <select id="service" style="width: 100%; padding: 1rem; border: 1px solid #ddd; border-radius: 4px; font-family: var(--font-body); background: white;" required>
+                <option value="pools">Luxury Swimming Pool</option>
+                <option value="landscapes">Complete Landscape Design</option>
+                <option value="outdoor">Outdoor Kitchen & Living</option>
+              </select>
+            </div>
+            <div>
+              <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Message</label>
+              <textarea id="message" rows="5" placeholder="Tell us about your dream outdoor space..." style="width: 100%; padding: 1rem; border: 1px solid #ddd; border-radius: 4px; font-family: var(--font-body);" required></textarea>
+            </div>
+            <button type="submit" id="contactBtn" class="btn btn-primary" style="align-self: flex-start;">Send Request</button>
+          </form>
+
+          <script>
+            document.getElementById('contactForm').addEventListener('submit', async (e) => {
+              e.preventDefault();
+              const btn = document.getElementById('contactBtn');
+              btn.innerText = 'Sending...';
+              btn.disabled = true;
+
+              const data = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                project_type: document.getElementById('service').value,
+                message: document.getElementById('message').value
+              };
+
+              try {
+                const res = await fetch('/api/contact', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify(data)
+                });
+                
+                if (res.ok) {
+                  alert('Thank you! Your request has been sent successfully.');
+                  document.getElementById('contactForm').reset();
+                } else {
+                  alert('Sorry, there was an error sending your message. Please try again.');
+                }
+              } catch (err) {
+                alert('Network error. Please try again.');
+              } finally {
+                btn.innerText = 'Send Request';
+                btn.disabled = false;
+              }
+            });
+          </script>
+        </div>
+        
+        <div class="reveal" style="background: var(--color-primary); color: white; padding: 4rem; border-radius: 4px;">
+          <h3 style="font-size: 2rem; margin-bottom: 2rem; color: var(--color-secondary);">Contact Information</h3>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 1.5rem;">
+            <li style="display: flex; align-items: center; gap: 1rem; font-size: 1.1rem;">
+              <i class="ph ph-map-pin" style="font-size: 1.5rem; color: var(--color-secondary);"></i>
+              Boulevard Plaza, Downtown Dubai, UAE
+            </li>
+            <li style="display: flex; align-items: center; gap: 1rem; font-size: 1.1rem;">
+              <i class="ph ph-phone" style="font-size: 1.5rem; color: var(--color-secondary);"></i>
+              +971 50 123 4567
+            </li>
+            <li style="display: flex; align-items: center; gap: 1rem; font-size: 1.1rem;">
+              <i class="ph ph-envelope" style="font-size: 1.5rem; color: var(--color-secondary);"></i>
+              info@elitescapes.com
+            </li>
+          </ul>
+          
+          <div style="margin-top: 3rem;">
+            <p style="margin-bottom: 1rem; color: var(--color-secondary);">Connect with us</p>
+            <div style="display: flex; gap: 1rem;">
+              <a href="#" style="color: white; font-size: 2rem;"><i class="ph ph-instagram-logo"></i></a>
+              <a href="#" style="color: white; font-size: 2rem;"><i class="ph ph-linkedin-logo"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

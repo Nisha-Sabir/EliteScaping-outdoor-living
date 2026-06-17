@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us | EliteScapes Outdoor Living</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css" />
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+      .page-header {
+        height: 60vh;
+        background: linear-gradient(rgba(45, 55, 72, 0.7), rgba(45, 55, 72, 0.7)), url('/images/portfolio_kitchen.png') center/cover;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+        margin-bottom: 5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar (Solid background for secondary pages) -->
+    <nav class="navbar scrolled" id="navbar">
+      <div class="container nav-container">
+        <a href="/" class="logo" style="color: var(--color-primary);">
+          <img src="/images/logo.jpg" alt="EliteScapes Logo" style="height: 50px; width: 50px; border-radius: 50%; object-fit: cover;" />
+          <div class="logo-text">
+            <span>ELITESCAPES</span>
+            <span class="logo-sub">Outdoor Living</span>
+          </div>
+        </a>
+        <ul class="nav-links">
+          <li><a href="/" class="nav-link" style="color: var(--color-primary);">Home</a></li>
+          <li><a href="/about.html" class="nav-link" style="color: var(--color-primary); border-bottom: 2px solid var(--color-secondary);">About</a></li>
+          <li><a href="/services.html" class="nav-link" style="color: var(--color-primary);">Services</a></li>
+          <li><a href="/projects.html" class="nav-link" style="color: var(--color-primary);">Projects</a></li>
+          <li><a href="/contact.html" class="nav-link" style="color: var(--color-primary);">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <header class="page-header">
+      <div>
+        <h1 class="hero-title" style="font-size: 3.5rem;">Our Story</h1>
+        <p class="hero-subtitle">Crafting the Most Exclusive Outdoor Spaces in the UAE</p>
+      </div>
+    </header>
+
+    <section class="container section">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+        <div class="reveal">
+          <h2 class="section-title">The Elite Standard in Outdoor Living</h2>
+          <p style="margin-bottom: 1.5rem; font-size: 1.1rem; color: #555;">With over 15 years of excellence, EliteScapes has established itself as the premier luxury landscaping and custom pool construction firm for exclusive properties.</p>
+          <p style="margin-bottom: 1.5rem; color: #666;">We believe that your outdoor space should be a natural extension of your home's luxury and comfort. Our team of award-winning architects, designers, and master craftsmen work intimately with every client to transform their vision into breathtaking reality.</p>
+          <a href="/projects.html" class="btn btn-primary">View Our Heritage</a>
+        </div>
+        <div class="reveal">
+          <img src="/images/hero_bg.png" alt="About EliteScapes" style="border-radius: 4px; box-shadow: 0 20px 40px rgba(0,0,0,0.1);" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Simple Footer -->
+    <footer class="footer" style="padding: 3rem 0; text-align: center;">
+      <div class="container">
+        <p>&copy; 2026 EliteScapes Outdoor Living. All rights reserved.</p>
+      </div>
+    </footer>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

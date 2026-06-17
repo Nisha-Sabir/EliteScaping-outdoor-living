@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projects | EliteScapes Outdoor Living</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css" />
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+      .filter-btn.active {
+        background-color: var(--color-primary);
+        color: white !important;
+        border-color: var(--color-primary) !important;
+      }
+      .portfolio-item {
+        transition: all 0.4s ease;
+      }
+      .portfolio-item.hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body style="padding-top: 100px;">
+    <!-- Navbar -->
+    <nav class="navbar scrolled" id="navbar">
+      <div class="container nav-container">
+        <a href="/" class="logo" style="color: var(--color-primary);">
+          <img src="/images/logo.jpg" alt="EliteScapes Logo" style="height: 50px; width: 50px; border-radius: 50%; object-fit: cover;" />
+          <div class="logo-text">
+            <span>ELITESCAPES</span>
+            <span class="logo-sub">Outdoor Living</span>
+          </div>
+        </a>
+        <ul class="nav-links">
+          <li><a href="/" class="nav-link" style="color: var(--color-primary);">Home</a></li>
+          <li><a href="/about.html" class="nav-link" style="color: var(--color-primary);">About</a></li>
+          <li><a href="/services.html" class="nav-link" style="color: var(--color-primary);">Services</a></li>
+          <li><a href="/projects.html" class="nav-link" style="color: var(--color-primary); border-bottom: 2px solid var(--color-secondary);">Projects</a></li>
+          <li><a href="/contact.html" class="nav-link" style="color: var(--color-primary);">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <section class="container section">
+      <div class="text-center reveal" style="margin-bottom: 4rem;">
+        <span class="section-subtitle">Our Portfolio</span>
+        <h1 class="section-title">Masterpieces in Outdoor Design</h1>
+        
+        <div style="display: flex; justify-content: center; gap: 1rem; margin-top: 2rem;" id="filter-buttons">
+          <button class="btn btn-outline filter-btn active" data-filter="all" style="color: var(--color-primary); border-color: var(--color-primary); padding: 0.5rem 1.5rem;">All</button>
+          <button class="btn btn-outline filter-btn" data-filter="pools" style="color: #666; border-color: #ddd; padding: 0.5rem 1.5rem;">Pools</button>
+          <button class="btn btn-outline filter-btn" data-filter="landscapes" style="color: #666; border-color: #ddd; padding: 0.5rem 1.5rem;">Landscaping</button>
+          <button class="btn btn-outline filter-btn" data-filter="outdoor" style="color: #666; border-color: #ddd; padding: 0.5rem 1.5rem;">Outdoor</button>
+        </div>
+      </div>
+
+      <div class="portfolio-grid" id="portfolio-grid" style="grid-template-columns: repeat(2, 1fr);">
+        <div class="portfolio-item reveal" data-category="pools" style="height: 500px;">
+          <img src="/images/korean_pool.png" alt="Korean Invisible Pool" class="portfolio-img" />
+          <div class="portfolio-overlay">
+            <span class="portfolio-category">Swimming Pools</span>
+            <h3 class="portfolio-title">Korean Invisible Pool</h3>
+          </div>
+        </div>
+        <div class="portfolio-item reveal" data-category="outdoor" style="height: 500px; transition-delay: 0.1s;">
+          <img src="/images/portfolio_kitchen.png" alt="Outdoor Kitchen" class="portfolio-img" />
+          <div class="portfolio-overlay">
+            <span class="portfolio-category">Outdoor Living</span>
+            <h3 class="portfolio-title">Emirates Hills Villa</h3>
+          </div>
+        </div>
+        <div class="portfolio-item reveal" data-category="landscapes" style="height: 500px;">
+          <img src="/images/portfolio_lighting.png" alt="Landscape Lighting" class="portfolio-img" />
+          <div class="portfolio-overlay">
+            <span class="portfolio-category">Landscape Architecture</span>
+            <h3 class="portfolio-title">Jumeirah Estate Gardens</h3>
+          </div>
+        </div>
+        <div class="portfolio-item reveal" data-category="pools" style="height: 500px; transition-delay: 0.1s;">
+          <img src="/images/hero_bg.png" alt="Modern Villa Pool" class="portfolio-img" />
+          <div class="portfolio-overlay">
+            <span class="portfolio-category">Swimming Pools</span>
+            <h3 class="portfolio-title">The Palm Oasis</h3>
+          </div>
+        </div>
+        <div class="portfolio-item reveal" data-category="landscapes" style="height: 500px;">
+          <img src="/images/after_backyard.png" alt="Luxury Backyard" class="portfolio-img" />
+          <div class="portfolio-overlay">
+            <span class="portfolio-category">Landscaping</span>
+            <h3 class="portfolio-title">Modern Desert Oasis</h3>
+          </div>
+        </div>
+        <div class="portfolio-item reveal" data-category="outdoor" style="height: 500px; transition-delay: 0.1s;">
+          <img src="/images/portfolio_kitchen.png" alt="BBQ Area" class="portfolio-img" />
+          <div class="portfolio-overlay">
+            <span class="portfolio-category">Outdoor Living</span>
+            <h3 class="portfolio-title">Luxury BBQ Station</h3>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Before/After Section -->
+      <div class="text-center reveal" style="margin-top: 8rem; margin-bottom: 4rem;" id="transformations-section">
+        <span class="section-subtitle">Transformations</span>
+        <h2 class="section-title">Before & After</h2>
+        <p style="color: #666; margin-bottom: 3rem;">Drag the handle to reveal how we turn ordinary outdoor spaces into luxury retreats.</p>
+        
+        <!-- Sliders will be injected here dynamically via main.js -->
+      </div>
+    </section>
+
+    <!-- Simple Footer -->
+    <footer class="footer" style="padding: 3rem 0; text-align: center;">
+      <div class="container">
+        <div style="margin-bottom: 1rem; display: flex; justify-content: center;">
+          <img src="/images/logo.jpg" alt="EliteScapes Logo" style="height: 50px; width: 50px; border-radius: 50%; object-fit: cover;" />
+        </div>
+        <p>&copy; 2026 EliteScapes Outdoor Living. All rights reserved.</p>
+      </div>
+    </footer>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

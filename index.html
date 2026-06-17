@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EliteScapes Outdoor Living | Luxury Landscaping & Pools</title>
+    <meta name="description" content="EliteScapes creates extraordinary outdoor living experiences, luxury custom pools, and high-end landscaping in Dubai." />
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="./style.css" />
+    <!-- Phosphor Icons for elegant line icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+      <div class="container nav-container">
+        <a href="./index.html" class="logo">
+          <img src="./images/logo.jpg" alt="EliteScapes Logo" style="height: 50px; width: 50px; border-radius: 50%; object-fit: cover;" />
+          <div class="logo-text">
+            <span>ELITESCAPES</span>
+            <span class="logo-sub">Outdoor Living</span>
+          </div>
+        </a>
+        <ul class="nav-links">
+          <li><a href="./index.html" class="nav-link">Home</a></li>
+          <li><a href="./about.html" class="nav-link">About</a></li>
+          <li><a href="./services.html" class="nav-link">Services</a></li>
+          <li><a href="./projects.html" class="nav-link">Projects</a></li>
+          <li><a href="./contact.html" class="nav-link">Contact</a></li>
+          <li><a href="./contact.html" class="btn nav-btn">Get a Quote</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <img src="./images/hero_bg.png" alt="Luxury Pool" class="hero-bg" id="hero-img" />
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1 class="hero-title">Creating Extraordinary Outdoor Living Experiences</h1>
+        <p class="hero-subtitle">Luxury Landscaping, Custom Pools & Outdoor Transformations</p>
+        
+        <div class="glowing-announcement-container reveal">
+          <a href="./projects.html" class="glowing-announcement">
+            View New Korean Invisible Pools <i class="ph ph-arrow-up-right"></i>
+          </a>
+        </div>
+        <div class="hero-buttons">
+          <a href="./contact.html" class="btn btn-primary">Request a Free Consultation</a>
+          <a href="./projects.html" class="btn btn-outline">View Our Portfolio</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="text-center reveal">
+          <span class="section-subtitle">Our Expertise</span>
+          <h2 class="section-title">Bespoke Services</h2>
+          <p style="max-width: 600px; margin: 0 auto; color: #666;">We provide a comprehensive suite of luxury outdoor living solutions tailored to elevate your lifestyle and home's value.</p>
+        </div>
+        
+        <div class="services-grid">
+          <div class="service-card reveal">
+            <i class="ph ph-swimming-pool service-icon"></i>
+            <h3 class="service-title">Luxury Pool Design</h3>
+            <p class="service-desc">Custom infinity pools, vanishing edges, and architectural water features built to the highest standards.</p>
+          </div>
+          <div class="service-card reveal" style="transition-delay: 0.1s;">
+            <i class="ph ph-plant service-icon"></i>
+            <h3 class="service-title">Landscape Architecture</h3>
+            <p class="service-desc">Award-winning garden designs, exotic planting, and sophisticated hardscaping solutions.</p>
+          </div>
+          <div class="service-card reveal" style="transition-delay: 0.2s;">
+            <i class="ph ph-fire service-icon"></i>
+            <h3 class="service-title">Outdoor Kitchens</h3>
+            <p class="service-desc">Premium outdoor dining experiences with custom pergolas, fire pits, and luxury appliances.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="section" style="background-color: var(--color-white);" id="portfolio">
+      <div class="container">
+        <div class="text-center reveal">
+          <span class="section-subtitle">Our Work</span>
+          <h2 class="section-title">Featured Projects</h2>
+        </div>
+        
+        <div class="portfolio-grid">
+          <div class="portfolio-item reveal">
+            <img src="./images/hero_bg.png" alt="Modern Villa Pool" class="portfolio-img" id="port-img-1" />
+            <div class="portfolio-overlay">
+              <span class="portfolio-category">Swimming Pools</span>
+              <h3 class="portfolio-title">The Palm Oasis</h3>
+            </div>
+          </div>
+          <div class="portfolio-item reveal" style="transition-delay: 0.1s;">
+            <img src="./images/portfolio_kitchen.png" alt="Outdoor Kitchen" class="portfolio-img" id="port-img-2" />
+            <div class="portfolio-overlay">
+              <span class="portfolio-category">Outdoor Living</span>
+              <h3 class="portfolio-title">Emirates Hills Villa</h3>
+            </div>
+          </div>
+          <div class="portfolio-item reveal" style="transition-delay: 0.2s;">
+            <img src="./images/portfolio_lighting.png" alt="Landscape Lighting" class="portfolio-img" id="port-img-3" />
+            <div class="portfolio-overlay">
+              <span class="portfolio-category">Landscape Architecture</span>
+              <h3 class="portfolio-title">Jumeirah Estate Gardens</h3>
+            </div>
+          </div>
+        </div>
+        
+        <div class="text-center" style="margin-top: 3rem;">
+          <a href="./projects.html" class="btn btn-outline" style="color: var(--color-primary); border-color: var(--color-primary);">View All Projects</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Before/After Section on Home Page -->
+    <section class="section container">
+      <div class="text-center reveal" style="margin-bottom: 4rem;" id="transformations-section">
+        <span class="section-subtitle">Transformations</span>
+        <h2 class="section-title">Before & After</h2>
+        <p style="color: #666; margin-bottom: 3rem;">Drag the handle to reveal how we turn ordinary outdoor spaces into luxury retreats.</p>
+        
+        <div style="display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem;" id="filter-buttons">
+          <button class="btn btn-outline filter-btn active" data-filter="all" style="color: var(--color-primary); border-color: var(--color-primary); padding: 0.5rem 1.5rem;">All</button>
+          <button class="btn btn-outline filter-btn" data-filter="pools" style="color: #666; border-color: #ddd; padding: 0.5rem 1.5rem;">Pools</button>
+          <button class="btn btn-outline filter-btn" data-filter="landscapes" style="color: #666; border-color: #ddd; padding: 0.5rem 1.5rem;">Landscaping</button>
+          <button class="btn btn-outline filter-btn" data-filter="outdoor" style="color: #666; border-color: #ddd; padding: 0.5rem 1.5rem;">Outdoor</button>
+        </div>
+
+        <!-- Sliders will be injected here dynamically via main.js -->
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+      <div class="container stats-grid">
+        <div class="stat-item reveal">
+          <div class="stat-number" data-target="500">0</div>
+          <div class="stat-label">Projects Completed</div>
+        </div>
+        <div class="stat-item reveal" style="transition-delay: 0.1s;">
+          <div class="stat-number" data-target="15">0</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-item reveal" style="transition-delay: 0.2s;">
+          <div class="stat-number" data-target="98">0</div>
+          <div class="stat-label">% Client Satisfaction</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section" id="testimonials">
+      <div class="container text-center reveal">
+        <span class="section-subtitle">Client Reviews</span>
+        <h2 class="section-title">What Our Clients Say</h2>
+        
+        <div style="max-width: 800px; margin: 4rem auto; background: var(--color-white); padding: 4rem; border-radius: 4px; box-shadow: 0 10px 40px rgba(0,0,0,0.05); position: relative;">
+          <i class="ph-fill ph-quotes" style="font-size: 4rem; color: rgba(201, 176, 138, 0.2); position: absolute; top: 20px; left: 20px;"></i>
+          <div style="color: #F6AD55; font-size: 1.5rem; margin-bottom: 1.5rem;">
+            ★★★★★
+          </div>
+          <p style="font-size: 1.2rem; font-style: italic; color: var(--color-primary); margin-bottom: 2rem;">"EliteScapes transformed our backyard into a 5-star resort. The attention to detail in the pool design and landscaping was beyond our expectations. Truly a luxury experience from start to finish."</p>
+          <div>
+            <h4 style="font-family: var(--font-body); font-weight: 600; color: var(--color-dark);">Mohammed A.</h4>
+            <span style="color: #666; font-size: 0.9rem;">Dubai Hills Estate</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="logo" style="margin-bottom: 1.5rem;">
+              <img src="/images/logo.jpg" alt="EliteScapes Logo" style="height: 50px; width: 50px; border-radius: 50%; object-fit: cover;" />
+              <div class="logo-text">
+                <span>ELITESCAPES</span>
+                <span class="logo-sub">Outdoor Living</span>
+              </div>
+            </div>
+            <p class="footer-text">Creating world-class luxury landscaping, swimming pools, and outdoor living experiences for exclusive properties.</p>
+          </div>
+          
+          <div>
+            <h4 class="footer-title">Quick Links</h4>
+            <ul class="footer-links">
+              <li><a href="./about.html">About Us</a></li>
+              <li><a href="./services.html">Our Services</a></li>
+              <li><a href="./projects.html">Portfolio</a></li>
+              <li><a href="./testimonials.html">Testimonials</a></li>
+              <li><a href="./contact.html">Contact</a></li>
+            </ul>
+          </div>
+          
+          <div>
+            <h4 class="footer-title">Services</h4>
+            <ul class="footer-links">
+              <li><a href="#">Pool Design</a></li>
+              <li><a href="#">Landscaping</a></li>
+              <li><a href="#">Outdoor Kitchens</a></li>
+              <li><a href="#">Water Features</a></li>
+              <li><a href="#">Maintenance</a></li>
+            </ul>
+          </div>
+          
+          <div>
+            <h4 class="footer-title">Contact Us</h4>
+            <ul class="footer-contact" style="list-style: none; padding: 0;">
+              <li>
+                <i class="ph ph-map-pin" style="font-size: 1.2rem; color: var(--color-secondary);"></i>
+                <span>Boulevard Plaza, Downtown Dubai, UAE</span>
+              </li>
+              <li>
+                <i class="ph ph-phone" style="font-size: 1.2rem; color: var(--color-secondary);"></i>
+                <span>+971 50 123 4567</span>
+              </li>
+              <li>
+                <i class="ph ph-envelope" style="font-size: 1.2rem; color: var(--color-secondary);"></i>
+                <span>info@elitescapes.com</span>
+              </li>
+            </ul>
+            <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+              <a href="#" style="color: var(--color-secondary); font-size: 1.5rem;"><i class="ph ph-instagram-logo"></i></a>
+              <a href="#" style="color: var(--color-secondary); font-size: 1.5rem;"><i class="ph ph-facebook-logo"></i></a>
+              <a href="#" style="color: var(--color-secondary); font-size: 1.5rem;"><i class="ph ph-linkedin-logo"></i></a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="footer-bottom">
+          <p>&copy; 2026 EliteScapes Outdoor Living. All rights reserved.</p>
+          <p>Designed for Luxury</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/971501234567" target="_blank" class="whatsapp-btn">
+      <i class="ph-fill ph-whatsapp-logo"></i>
+    </a>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
